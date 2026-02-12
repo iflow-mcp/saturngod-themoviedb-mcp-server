@@ -40,15 +40,6 @@ app.get('/mcp', async (req: Request, res: Response) => {
   console.log('Received GET request to /mcp (establishing SSE stream)');
 
   try {
-    // Set SSE headers
-    res.writeHead(200, {
-      'Content-Type': 'text/event-stream',
-      'Cache-Control': 'no-cache',
-      'Connection': 'keep-alive',
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Headers': 'Cache-Control'
-    });
-
     // Create a new SSE transport for the client
     const transport = new SSEServerTransport('/messages', res);
 
@@ -68,12 +59,6 @@ app.get('/mcp', async (req: Request, res: Response) => {
     const server = getServer();
     await server.connect(transport);
     console.log(`[SSE] Server connected to transport for sessionId: ${sessionId}`);
-    res.write('');
-    // Send endpoint as a plain string event with sessionId in path
-    // res.write(`event: endpoint\ndata: /${sessionId}/messages\n\n`);
-    // // Send sessionId as a plain string event
-    // res.write(`event: session\ndata: ${sessionId}\n\n`);
-    console.log(`[SSE] Initial endpoint and session events sent for sessionId: ${sessionId}`);
 
     console.log(`Established SSE stream with session ID: ${sessionId}`);
   } catch (error) {

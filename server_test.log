@@ -1,0 +1,2 @@
+[dotenv@17.2.0] injecting env (1) from .env (tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] })
+Simple SSE Server (deprecated protocol version 2024-11-05) listening on port 8090
